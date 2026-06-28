@@ -5,7 +5,7 @@ import com.wipro.bank.acc.RDAccount;
 public class BankService {
 	public boolean validateData(float principal,int tenure,int age,String gender) {
 		try {
-			if(principal <=500 && (tenure ==5 || tenure ==10) && (gender.equalsIgnoreCase("male")||gender.equalsIgnoreCase("female"))&& (age>=1 && age<=100) ){
+			if(principal >=500 && (tenure ==5 || tenure ==10) && (gender.equals("Male")||gender.equals("Female"))&& (age>=1 && age<=100) ){
 				return true;
 			}else {
 			  throw new BankValidationException();	
@@ -23,7 +23,7 @@ public class BankService {
 			System.out.println("Rate of Interest:"+rd.rateOfInterest);
 			System.out.println("Interest:"+rd.calculateInterest());
 			System.out.println("Amount Deposited:"+rd.calculateAmountDeposited());
-			System.out.println("Maturity amount:"+rd.calculateMaturityAmount(principal,age));
+			System.out.println("Maturity amount:"+rd.calculateMaturityAmount(rd.calculateAmountDeposited(),rd.calculateInterest()));
 		}
 	}
 }
